@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="kk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#121e2a">
+<meta name="description" content="Нақты мектеп ауласының сызбасына негізделген 9-сыныпқа арналған STEM жобасы.">
+<title>Мектеп бағы · Цифрлық STEM зертханасы</title>
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="site.css">
+<link rel="stylesheet" href="lab.css?v=3">
+<script defer src="lab.js?v=3"></script>
+<script defer src="site.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Негізгі мазмұнға өту</a>
+<header class="site-header">
+  <div class="frame topbar">
+    <a class="brand" href="index.html" aria-label="Мектеп бағы, басты бет">
+      <img src="favicon.svg" alt="" width="39" height="39"><span>Мектеп бағы<small>STEM зертханасы</small></span>
+    </a>
+    <nav aria-label="Басты мәзір"><a href="#joba">Жоба</a><a href="#zerthana">Зертхана</a><a href="#materialdar">Материалдар</a></nav>
+    <a class="header-link" href="sabak.html">Таныстырылым <span aria-hidden="true">↗</span></a>
+  </div>
+</header>
+<main id="main">
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="frame hero-layout">
+      <div class="hero-copy">
+        <p class="kicker"><span></span> Инженерлік жобалау</p>
+        <h1 id="hero-title">Мектеп бағын<br>қалай жобалаймыз?</h1>
+        <p class="hero-intro">Нақты мектеп ауласын зерттеңіз. Кімге қандай бақ қажет екенін анықтап, екі нұсқа әзірлеңіз және таңдауыңызды өлшеммен дәлелдеңіз.</p>
+        <div class="hero-actions"><a class="button button-accent" href="#zerthana">Зертхананы ашу <span aria-hidden="true">↗</span></a><a class="button button-ghost" href="#joba">Жоба шарты <span aria-hidden="true">↓</span></a></div>
+      </div>
+      <figure class="hero-figure">
+        <div class="hero-map"><img src="garden.webp" alt="Мектеп бағының ықтимал көрінісі" width="1000" height="920" fetchpriority="high"></div>
+        <figcaption><span><b>Бақтың көркем үлгісі</b><small>Алматы · Райымбек даңғылы, 210</small></span><span class="sheet-id">3D</span></figcaption>
+      </figure>
+    </div>
+  </section>
+  <div class="facts"><div class="frame facts-inner">
+    <dl><div><dt>Сынып</dt><dd>9</dd></div><div><dt>Ұзақтығы</dt><dd>80 минут</dd></div><div><dt>Математика</dt><dd>Масштаб және аудан</dd></div><div><dt>Топтық өнім</dt><dd>Екі жоспар және сынақ</dd></div></dl>
+  </div></div>
+  <section id="joba" class="frame project section-space">
+    <div class="section-intro"><p class="kicker">Жоба шарты</p><h2>Мәселені топ анықтайды</h2><p>Ішкі ауланы оқушылар пайдалана алатын баққа айналдыру ұсынылды. Бар жол мен кіреберістер ашық қалуы керек. Аумақ пен бюджет шектеулі. Бақтың мақсаты мен оның кімге қажет екенін топ өзі анықтайды.</p></div>
+    <div class="workflow">
+      <article><span>01</span><h3>Сұрақ қойыңыз</h3><p>Кімнің қандай қажеттілігін шешесіз? Қандай дерек жинайсыз?</p></article>
+      <article><span>02</span><h3>Екі нұсқа әзірлеңіз</h3><p>Сызбадан өлшем алыңыз. Екі нұсқаны бірдей критериймен салыстырыңыз.</p></article>
+      <article><span>03</span><h3>Сынап, түзетіңіз</h3><p>Жұп топ бір әрекетті сынайды. Нені және не үшін өзгерткеніңізді түсіндіріңіз.</p></article>
+    </div>
+  </section>
+  <section id="zerthana" class="lab-section section-space">
+    <div class="frame">
+      <div class="section-intro lab-intro"><p class="kicker">Жұмыс кеңістігі</p><h2>Жобалау зертханасы</h2><p>Екі саусақпен үлкейтіп, сызбаны жылжытыңыз. Жоспар мен изометрияда бірдей нүктелерді көресіз.</p></div>
+      <div id="school-garden-210" class="workspace">
+    <div class="work-top"><p><strong>ГП–3</strong><span>Алматы · «Н» ауласы</span></p><button class="btn work-expand" type="button" data-expand aria-haspopup="dialog">Кеңейту <span aria-hidden="true">⤢</span></button></div>
+    <div class="work-grid">
+      <div class="work-map">
+        <div class="garden-row work-views" aria-label="Сызба көрінісі">
+          <button class="btn" type="button" data-view="focus" aria-pressed="true">2D жоспар</button><button class="btn" data-view="iso" aria-pressed="false">Изометрия</button>
+          <button class="btn" type="button" data-view="original" aria-pressed="false">Түпнұсқа</button>
+          <button class="btn" type="button" data-view="context" aria-pressed="false">Толық парақ</button>
+        </div>
+        <div class="garden-map">    <svg class="garden-sheet" viewBox="0 0 173 170" tabindex="0" role="group" aria-label="Мектептің жұмыс сызбасы және оқушы белгілері">
+      <image class="garden-original" href="full-sheet.webp" width="540" height="430"></image>
+      <g class="garden-clean">
+<defs>
+<pattern id="tiles" width="4.18" height="4.18" patternUnits="userSpaceOnUse"><path d="M0 4.18V0H4.18" stroke="#a4967d" stroke-width=".26" fill="none"/></pattern>
+<pattern id="grass" width="3" height="3" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r=".19" fill="#648568"/></pattern>
+</defs>
+<rect class="plan-ground" width="173" height="170"/>
+<path class="plan-yard" d="M38 18H138V146H38Z"/>
+<path id="paving" class="plan-walk" d="M75 146Q89 137 89 114V111Q89 93 71 93H55V28H61V20H121V27H130V79Q126 86 126 93Q100 93 100 109V126Q100 139 113 146Z"/>
+<rect x="38" y="18" width="100" height="128" fill="url(#grass)"/>
+<path d="M75 146Q89 137 89 114V111Q89 93 71 93H55V28H61V20H121V27H130V79Q126 86 126 93Q100 93 100 109V126Q100 139 113 146Z" fill="url(#tiles)" stroke="none"/>
+<g class="facade"></g>
+<path class="plan-wall" d="M4 121H37V18H139V124H170 M38 18H53 M124 18H138"/>
+<path class="plan-step" d="M58 20h12v8H58z M59.5 20v8 M62 20v8 M64.5 20v8 M67 20v8 M122 20h13v9h-13z M124 20v9 M126.5 20v9 M129 20v9 M131.5 20v9"/>
+<path class="plan-edge" d="M30 146H144"/>
+<g class="dimensions" fill="#284956" font-size="4" text-anchor="middle">
+<path d="M37 14V6m102 8V6M37 9h37m28 0h37M35 11l4-4m98 4 4-4" stroke="#557484" stroke-width=".46" fill="none"/>
+<text x="88" y="10.5">24,3 м</text>
+<text x="94" y="68" fill="#68593f">Алаң</text>
+<text x="47" y="75" transform="rotate(-90 47 75)">Көгал</text>
+</g>
+<path class="plan-scale" d="M43 157v4m0-2h20.89m0-2v4"/>
+<text class="plan-label" x="68" y="161">5 м</text>
+<text class="plan-label" x="94" y="141" text-anchor="middle">Кіру</text>
+</g><g class="garden-marks"></g><g class="garden-cursor"></g>
+    </svg></div>
+        <div class="garden-row work-tools" aria-label="Масштаб пен көрініс">
+          <button type="button" class="btn square" data-zoom="in" aria-label="Жақындату">+</button>
+          <button type="button" class="btn square" data-zoom="out" aria-label="Алыстату">−</button>
+          <output class="garden-zoom" aria-live="polite">100%</output>
+          <button type="button" class="btn" data-zoom="reset">Бастапқы көрініс</button>
+          <button type="button" class="btn" data-pan aria-pressed="false">Жылжыту</button>
+        </div>
+        <p class="garden-caption" aria-live="polite">Райымбек, 210 · «Н» ауласы · Оқу сызбасы</p>
+        <a class="garden-source" href="https://ecoportal.kz/Disscusion/DisHearings/LoadFile/119450#page=6" target="_blank" rel="noopener">Түпнұсқа PDF · 6-бет ↗</a>
+      </div>
+      <aside class="work-sidebar" aria-label="Жоспар құралдары">
+        <h3>Жоспарлау</h3>
+          <div class="garden-design">
+    <div class="garden-row">
+      <button class="btn" data-choice="A" aria-pressed="true">А жоспары</button>
+      <button class="btn" data-choice="B" aria-pressed="false">B жоспары</button>
+      <label>Құрал <select class="form-select garden-tool"><option value="measure">Өлшеу</option><option value="area">Гүлзар</option><option value="route">Жол</option><option value="tree">Ағаш</option><option value="seat">Орындық</option></select></label>
+      <button class="btn" data-finish disabled>Аяқтау</button><button class="btn" data-undo disabled>Болдырмау</button>
+    </div>
+    <p class="text-small garden-metrics" aria-live="polite">Гүлзар 0 м² · Бағыт 0 м · Орындық 0</p>
+    <p class="text-small garden-status" aria-live="polite">Қашықтықты өлшеу үшін екі нүктені белгілеңіз.</p>
+  </div>
+  <div class="garden-compare" hidden>
+    <table class="table"><thead><tr><th>Көрсеткіш</th><th>А</th><th>B</th></tr></thead><tbody></tbody></table>
+  </div>
+
+        <button type="button" class="btn compare-button" data-compare aria-pressed="false" aria-controls="plan-comparison">А және B салыстыру</button>
+        <details>
+    <summary class="cursor-interaction">Мәселе, дерек және сынақ</summary>
+    <div class="garden-questions">
+      <label>Кімге қандай бақ қажет?<textarea class="form-control" data-note="need" rows="2"></textarea></label>
+      <label>Қандай өлшем немесе дерек керек?<textarea class="form-control" data-note="data" rows="2"></textarea></label>
+      <label>Қай өлшем өзгереді және ол ауданға қалай әсер етеді?<textarea class="form-control" data-note="math" rows="2"></textarea></label>
+      <label>Сынақтан кейін нені өзгерттіңіз? Қай нұсқаны таңдадыңыз?<textarea class="form-control" data-note="revision" rows="2"></textarea></label>
+    </div>
+  </details>
+        <div class="garden-row work-export">
+          <button type="button" class="btn primary" data-save>Сақтау</button><button type="button" class="btn" data-load>Сақталғанын ашу</button>
+          <button type="button" class="btn" data-export>SVG жүктеу ↓</button>
+        </div>
+        <p class="garden-storage" role="status"></p>
+      </aside>
+    </div>
+    <div class="garden-compare" id="plan-comparison" hidden>
+      <table class="table"><caption>Жоспар нұсқалары</caption><thead><tr><th>Көрсеткіш</th><th>А</th><th>B</th></tr></thead><tbody></tbody></table>
+    </div>
+</div>
+<dialog class="workspace-dialog" aria-label="Кеңейтілген жобалау зертханасы"></dialog>
+    </div>
+  </section>
+  <section id="materialdar" class="frame materials section-space">
+    <div class="section-intro"><p class="kicker">Сабақ ресурстары</p><h2>Материалдар</h2></div>
+    <div class="materials-grid">
+      <a class="resource" href="Mektep_bagy_9_STEM.docx" download><span class="resource-type">DOCX</span><h3>Сабақ жинағы</h3><p>Мұғалім нұсқаулығы, оқушы парағы және бағалау дескрипторлары.</p><span class="resource-action">Жүктеу ↓</span></a>
+      <a class="resource" href="sabak.html"><span class="resource-type">10 минут</span><h3>Таныстырылым</h3><p>Сабақтың логикасы, бағалау және қорғауға арналған сөйлеу тірегі.</p><span class="resource-action">Ашу ↗</span></a>
+      <a class="resource" href="https://ecoportal.kz/Disscusion/DisHearings/LoadFile/119450#page=6" target="_blank" rel="noopener"><span class="resource-type">PDF · 6-бет</span><h3>Түпнұсқа генплан</h3><p>ГП–3. Алматыдағы мектептің жарияланған жұмыс жобасы.</p><span class="resource-action">Дереккөзді ашу ↗</span></a>
+    </div>
+  </section>
+</main>
+<footer class="site-footer"><div class="frame footer-layout"><span><b>Мектеп бағы</b><br>Серікпай Әлихан Жандосұлы</span><a href="#main">Жоғарыға ↑</a></div></footer>
+</body></html>

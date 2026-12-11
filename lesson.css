@@ -1,0 +1,31 @@
+.lesson{background:#f3f6f6}
+.slides{padding-block:32px 100px}
+.slide{padding:clamp(22px,5vw,64px);background:#fff;border:1px solid var(--line);border-radius:14px;min-height:64vh}
+.eyebrow{font-size:.85rem;color:#3f7154;font-weight:750;display:flex;justify-content:space-between;gap:16px;margin-bottom:16px}
+.slide h1{font-size:clamp(2.1rem,5vw,4.6rem);line-height:1.06;letter-spacing:-.06em;margin-bottom:12px}
+.lead{font-size:clamp(1.15rem,2.4vw,1.68rem);margin-bottom:8px}
+.sub,.small,.sources{color:#4b5e6d;overflow-wrap:anywhere}
+.slide .cards,.timeline{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:10px;margin:22px 0}
+.slide article,.timeline div,.resource-output,.practical-note{padding:15px;background:#edf4ed;border-radius:7px}
+.slide article b,.timeline div b{display:block;color:#376954;margin-bottom:4px}
+.brief{max-width:74ch}
+.lesson-cover,.lesson-lab img{width:100%;object-fit:cover;object-position:center 46%;height:clamp(145px,24vw,310px);border:1px solid var(--line);border-radius:8px}
+.lesson-lab .button{margin-top:12px}
+.slide details{padding:12px;background:#f2f6f7;border-radius:7px;margin-top:15px}
+.slide summary{cursor:pointer;font-weight:650}
+.slide details p{margin:8px 0 0}
+.slide blockquote{margin:14px 0;padding:12px 15px;border-left:3px solid #71a286;background:#f3f7f3}
+.resource-buttons{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:9px}
+.resource-buttons button,.slide-nav select{padding:8px;border:1px solid #c5d3da;border-radius:6px;background:#fff;color:var(--ink)}
+.resource-buttons button[aria-pressed=true]{background:#dcedd9;border-color:#98b598}
+.slide-nav{position:fixed;inset:auto 0 0;background:#121e2a;color:white;z-index:1}
+.slide-nav .frame{display:flex;justify-content:center;align-items:center;gap:9px;padding-block:10px}
+.slide-nav .button{background:var(--accent);color:#192a28;min-height:36px;padding:4px 10px}
+.slide-nav .button:disabled{opacity:.45;cursor:default}
+.slide-nav label{font-size:.82rem}
+.slide-nav select{max-width:min(55vw,290px)}
+#counter{font-size:.82rem;white-space:nowrap}
+@media(max-width:700px){.lesson .topbar{grid-template-rows:1fr}}
+@media(max-width:475px){.slide-nav label{display:none}.slide-nav select{max-width:49vw}}
+.tags{display:flex;flex-wrap:wrap;gap:7px;margin:12px 0 18px}
+.tags span{border:1px solid #d2e2d6;border-radius:4px;padding:3px 7px;color:#355747;font-size:.8rem}
