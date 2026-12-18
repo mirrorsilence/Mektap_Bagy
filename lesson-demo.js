@@ -1,7 +1,7 @@
 'use strict';
 /* All amounts are hypothetical classroom inputs. No network or storage. */
 (()=>{
-const el=id=>document.getElementById(id), number=x=>Number(x)||0, fmt=(n,d=2)=>new Intl.NumberFormat('kk-KZ',{maximumFractionDigits:d}).format(n), money=n=>fmt(n,0)+' ₸';
+const el=id=>document.getElementById(id), number=x=>Number(x)||0, fmt=(n,d=2)=>new Intl.NumberFormat('ru-RU',{maximumFractionDigits:d}).format(n), money=n=>fmt(n,0)+' ₸';
 const rows=[
  ['path','Жаяу жол, м²',27.04,8500],['deck','Демалыс алаңы, м²',15.695,16000],['bed','Гүлзар, м²',12.5,4500],
  ['edge','Гүлзар жиегі, м',20,2000],['lawn','Көгал, м²',40.765,2500],['bench','Орындық, дана',2,55000],
