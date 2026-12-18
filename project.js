@@ -8,6 +8,7 @@ document.querySelectorAll('[data-lesson-mode]').forEach(btn=>btn.addEventListene
 
 function revealTools(){
  const hash=location.hash;
+ if(hash==='#blueprint')document.getElementById('blueprintDetails').open=true;
  if(hash==='#import')document.querySelector('#import details').open=true;
  if(hash==='#rational')document.getElementById('advancedMath').open=true;
 }
