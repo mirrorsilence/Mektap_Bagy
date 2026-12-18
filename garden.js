@@ -17,7 +17,7 @@ const STEM={
  S:{title:'Оңтүстіктегі гүлзар мен су жинағыш',ask:'Қай жерде күн көп түседі? Қай жерде демалуға көлеңке қажет?',evidence:'Оқу сценарийі: оңтүстік жағы ашық, солтүстігіндегі демалыс алаңы ағашқа жақын. Нақты аулада таңертең, түсте және түстен кейін көлеңкені картаға түсірер едік.',decision:'Гүлзар ашық жақта, орындықтар көлеңкелі жақта. Су жинағыш гүлзарды суару үшін қарастырылды.',types:['bed','tree','water']},
  T:{title:'Бір дерек, екі көрініс',ask:'Сызбадағы нысандар 3D макетте орнын жоғалтпай ма?',evidence:'Файлдан нысанның түрі, орны және өлшемі оқылады. 2D сызба мен 3D макет бір координаталарды пайдаланады.',decision:'Импорт үлгісін ашып, ағаш пен орындықты екі көріністен табыңыз. Фото тек фон болады.',types:Object.keys(kinds)},
  E:{title:'Орындықты жылжытып, жолды қайта сынау',ask:'Орындық қойылғанда негізгі жолдың бос ені қанша?',evidence:'A-да орындық 1,8 м жолдың 0,7 м бөлігін алады: 1,1 м қалады. Топ кемінде 1,5 м керек деп белгіледі.',decision:'Орындықты демалыс алаңына көшірдік. B-де жолдың 1,8 м ені толық ашық қалды.',types:['path','bench','deck']},
- M:{title:'Бірдей жиекпен аудан ұлғайды',ask:'20 м жиекке сиятын екі бірдей гүлзардың ауданы қашан ең үлкен?',evidence:'S(x) = 2x(5 − x). S′(x) = 10 − 4x. Туынды таңбасы x = 2,5 м нүктесінде + таңбасынан − таңбасына ауысады.',decision:'Екі 2,5 × 2,5 м гүлзардың ауданы 12,5 м². B нұсқасы оқу бюджетіне де сыйды.',types:['bed']}
+ M:{title:'Бірдей жиекпен аудан ұлғайды',ask:'20 м жиекке сиятын екі бірдей гүлзардың ауданы қашан ең үлкен?',evidence:'S(x) = 2x(5 − x). S′(x) = 10 − 4x. Туынды таңбасы x = 2,5 м нүктесінде + таңбасынан − таңбасына ауысады.',decision:'Екі 2,5 × 2,5 м гүлзардың ауданы 12,5 м². B нұсқасының материал құнын бөлек есептейміз.',types:['bed']}
 };
 const stage=$('#scene'),canvas=$('#canvas'), svg=$('#plan'),g=canvas.getContext('2d');
 const controls=stage.closest('.work'); let version='B',view='iso',scene=B,imported=null,imgURL='',imgMode=false,stem='S',highlight=null;
@@ -332,7 +332,7 @@ $('#exportSvg').onclick=()=>download('<svg xmlns="http://www.w3.org/2000/svg" vi
 $('#saveJson').onclick=()=>{if(imported)download(JSON.stringify(imported,null,2),'Mektep_Bagy_Edited.json','application/json')};
 $('#exportJson').onclick=()=>download(JSON.stringify(demo,null,2),'Mektep_Bagy_Demo.json','application/json');
 new ResizeObserver(request).observe(stage);
-legend();showSTEM('S');highlight=null;setVersion('A');setView('iso');
+legend();showSTEM('M');highlight=null;setVersion('A');setView('iso');
 const format=(x,d=2)=>x.toFixed(d).replace('.',',');
 const optX=$('#optX');
 let optMode='max';
