@@ -332,7 +332,7 @@ $('#exportSvg').onclick=()=>download('<svg xmlns="http://www.w3.org/2000/svg" vi
 $('#saveJson').onclick=()=>{if(imported)download(JSON.stringify(imported,null,2),'Mektep_Bagy_Edited.json','application/json')};
 $('#exportJson').onclick=()=>download(JSON.stringify(demo,null,2),'Mektep_Bagy_Demo.json','application/json');
 new ResizeObserver(request).observe(stage);
-legend();showSTEM('S');highlight=null;setVersion('A');setView('plan');
+legend();showSTEM('S');highlight=null;setVersion('A');setView('iso');
 const format=(x,d=2)=>x.toFixed(d).replace('.',',');
 const optX=$('#optX');
 let optMode='max';
