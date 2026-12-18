@@ -5,7 +5,7 @@ const el=id=>document.getElementById(id), number=x=>Number(x)||0, fmt=(n,d=2)=>n
 const rows=[
  ['path','Жаяу жол, м²',27.04,8500],['deck','Демалыс алаңы, м²',15.695,16000],['bed','Гүлзар, м²',12.5,4500],
  ['edge','Гүлзар жиегі, м',20,2000],['lawn','Көгал, м²',40.765,2500],['bench','Орындық, дана',2,55000],
- ['tree','Ағаш, дана',3,18000],['tank','Су жинағыш, дана',1,25000]
+ ['tree','Ағаш, дана',3,18000],['tank','Су жинағыш, дана',1,25000],['work','Монтаж және жеткізу, қызмет',1,120000]
 ];
 el('costRows').innerHTML=rows.map(([key,name,qty,rate])=>'<tr><th scope="row">'+name+'</th><td><input id="qty-'+key+'" aria-label="'+name+' саны" type="number" min="0" max="100000" step="any" value="'+qty+'" '+(key==='lawn'?'readonly':'')+'></td><td><input id="rate-'+key+'" aria-label="'+name+' бағасы" type="number" min="0" step="1" value="'+rate+'"></td><td id="sum-'+key+'"></td></tr>').join('');
 const val=id=>Math.max(0,number(el(id).value));
@@ -16,10 +16,10 @@ function compute(){
  let build=0;
  for(const [key] of rows){const sum=val('qty-'+key)*val('rate-'+key);build+=sum;el('sum-'+key).textContent=fmt(sum,0)}
  const mm=val('irrigationMm'),freq=val('irrigationFreq'),weeks=val('irrigationWeeks'),area=val('qty-bed'),trees=val('qty-tree');
- const volume=mm*area*freq*weeks/1000,water=volume*val('waterRate');
- const expenses=[['Су',water],['Гүлзар күтімі',area*val('bedCare')],['Ағаш күтімі',trees*val('treeCare')],['Еңбек',val('laborHours')*val('laborRate')],['Жөндеу',val('repairCost')]];
+ const irrigated=area+val("qty-lawn"),volume=mm*irrigated*freq*weeks/1000,water=volume*val('waterRate');
+ const expenses=[['Су',water],['Гүлзар күтімі',area*val('bedCare')],['Көгал күтімі',val('qty-lawn')*val('lawnCare')],['Ағаш күтімі',trees*val('treeCare')],['Еңбек',val('laborHours')*val('laborRate')],['Жөндеу',val('repairCost')]];
  const annual=expenses.reduce((a,b)=>a+b[1],0),total=build+3*annual;
- el('waterEquation').textContent=fmt(mm)+' мм × '+fmt(area)+' м² × '+fmt(freq)+' × '+fmt(weeks)+' / 1000 = '+fmt(volume,3)+' м³/жыл';
+ el('waterEquation').textContent=fmt(mm)+' мм × '+'('+fmt(area,3)+' + '+fmt(val('qty-lawn'),3)+') м² × '+fmt(freq)+' × '+fmt(weeks)+' / 1000 = '+fmt(volume,3)+' м³/жыл';
  el('annualBreakdown').innerHTML=expenses.map(([name,cost])=>'<div><span>'+name+'</span><b>'+money(cost)+'</b></div>').join('');
  el('buildTotal').textContent=money(build);el('annualTotal').textContent=money(annual);el('threeYearTotal').textContent=money(total);
  el('lifeBuild').style.width=(total?100*build/total:0)+'%';el('lifeCare').style.width=(total?300*annual/total:0)+'%';
