@@ -71,7 +71,7 @@ function showEvidence(key){
  }
 }
 document.querySelectorAll('[data-stem]').forEach(btn=>btn.addEventListener('click',()=>showEvidence(btn.dataset.stem)));
-showEvidence('S');
+showEvidence('M');
 const reviewForm=document.getElementById('reviewForm'),reviewStatus=document.getElementById('reviewStatus');
 const reviewFields=['team','pros','cons','fix','reflection'];
 const reviewData=()=>Object.fromEntries(reviewFields.map(k=>[k,reviewForm.elements[k].value]));
