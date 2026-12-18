@@ -7,12 +7,14 @@ document.querySelectorAll('[data-lesson-mode]').forEach(btn=>btn.addEventListene
 }));
 
 const sheetRegions={
+ building:{title:'Мектеп ғимараты',box:[30,31,29.5,29.5],description:'Қалың қара контур — мектеп ғимараты. Ішкі және сыртқы ашық алаңдарды ғимараттан ажырат.',task:'Демалыс орнын таңдағанда ғимаратқа және кіреберіске неге назар аударамыз?'},
+ sport:{title:'Спорт алаңы',box:[18.4,46.4,9.2,14.8],description:'Сол жақтағы тік төртбұрыштар — спорт алаңдарының контурлары. Бұл аймақтың өз міндеті бар.',task:'Демалыс бақшасын спорт аймағының жұмысын бұзбай қалай орналастыруға болады?'},
  north:{title:'Бағытты анықтау',box:[4.7,4.1,4.5,6.5],description:'Жоғарғы сол жақта бағдарлау белгісі бар. Сызбаны сол белгі бойынша оқып, күн бағытын өз бақылауыңмен салыстыр.',task:'Күн мен көлеңкені қай екі нүктеде және қай уақытта салыстырар едің?'},
  bounds:{title:'Аумақ шекарасы',box:[34,8.5,35,17],description:'Қызыл сызық пен учаске шекарасы шартты белгілерде бөлек көрсетілген. Оларды шатастырмай, қолданыстағы мектеп аумағының шектерін тап.',task:'Жаңа бақ жобасында қай шекараны сақтап, қай аймақты бос қалдыру керегін түсіндір.'},
  routes:{title:'Қозғалыс пен өту жолдары',box:[9,35,27,34],description:'Ғимарат пен спорт алаңы айналасындағы жолдарды қара. Қозғалыс бағытын анықтап, бақ кіреберісін өткізу жолымен үйлестір.',task:'Өтуге кедергі жасайтын бір нүктені белгіле. Бос енді қалай өлшейсің?'},
  legend:{title:'Шартты белгілер және масштаб',box:[77,68,21,29],description:'Оң жақ төменде сызық белгілері мен сызба штампы көрінеді. Жоспардың баспа масштабы 1:500: қағазда 1 см — жерде 5 м. Экрандағы пиксельден нақты өлшем шығарма.',task:'1:500 масштабпен 12 × 8 м оқу алаңы қағазда 2,4 × 1,6 см болады. Өз макетіңе ірі, қолайлы масштаб таңда.'}
 };
-let sheetKey='north',sheetScale=1;
+let sheetKey='building',sheetScale=1;
 const sheetScroll=document.getElementById('sheetScroll'),sheetFrame=document.getElementById('sheetFrame'),sheetFocus=document.getElementById('sheetFocus');
 function setSheetZoom(scale,focusRegion=true){
  sheetScale=Math.min(3,Math.max(1,scale));sheetFrame.style.width=(sheetScale*100)+'%';
@@ -23,15 +25,36 @@ function setSheetZoom(scale,focusRegion=true){
 function selectSheet(key,zoom=false){
  sheetKey=key;const data=sheetRegions[key];document.querySelectorAll('[data-sheet]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.sheet===key)));
  const [x,y,w,h]=data.box;Object.assign(sheetFocus.style,{left:x+'%',top:y+'%',width:w+'%',height:h+'%'});
- document.getElementById('sheetInfo').innerHTML='<p class="eyebrow">ЗЕРТТЕУ СҰРАҒЫ</p><h3>'+data.title+'</h3><p class="sheetInfoText">'+data.description+'</p><p><b>Тапсырма:</b> '+data.task+'</p>';
+ document.getElementById('sheetInfo').innerHTML='<h3>'+data.title+'</h3><p class="sheetInfoText">'+data.description+'</p><p><b>Тапсырма:</b> '+data.task+'</p>';
  if(zoom)setSheetZoom(Math.max(2,sheetScale));else if(sheetScale>1)setSheetZoom(sheetScale);
 }
 document.querySelectorAll('[data-sheet]').forEach(btn=>btn.addEventListener('click',()=>selectSheet(btn.dataset.sheet,true)));
 document.getElementById('sheetIn').onclick=()=>setSheetZoom(sheetScale+.5);
 document.getElementById('sheetOut').onclick=()=>setSheetZoom(sheetScale-.5);
 document.getElementById('sheetReset').onclick=()=>{setSheetZoom(1,false);sheetScroll.scrollTo(0,0)};
-selectSheet('north');setSheetZoom(1,false);
+selectSheet('building');setSheetZoom(1,false);
 
+const mapNotes={
+ all:['Жобалау сұрағы','Қай аумақты зерттеп, демалыс орнына ұсынуға болады? Мектеп пен спорт алаңына баратын жолды бөгемеу керек.'],
+ building:['Мектеп ғимараты','Қою жасыл контур — ғимарат. Кіретін және шығатын жолдар бос қалуы тиіс.'],
+ sport:['Спорт алаңы','Қоңыр түспен белгіленген спорт аймағын басқа мақсатқа пайдаланба.'],
+ open:['Ашық алаңдар','Жасыл аймақтар — сызбадағы ашық кеңістіктердің шартты белгіленуі. Олардың бос екенін және нақты қолданылуын тексер.'],
+ routes:['Өту жолдары','Сұр жолдар ғимарат пен спорт аймағына қозғалысты көрсетеді. Жолдың нақты бос енін өлше.'],
+ bounds:['Шекаралар','Көк үзік контур — учаскенің шамамен алынған шекарасы. Қызыл сызық бөлек көрсетілген. Нақты шектерді түпнұсқадан тексер.']
+};
+document.querySelectorAll('[data-map-filter]').forEach(b=>b.addEventListener('click',()=>{
+ const layer=b.dataset.mapFilter;
+ document.querySelectorAll('[data-map-filter]').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));
+ document.querySelectorAll('[data-map-layer]').forEach(x=>x.classList.toggle('dim',layer!=='all'&&x.dataset.mapLayer!==layer));
+ const [title,copy]=mapNotes[layer];document.getElementById('mapExplain').innerHTML='<h3>'+title+'</h3><p>'+copy+'</p>';
+}));
+function revealTools(){
+ const hash=location.hash;
+ if(hash==='#import')document.querySelector('#import details').open=true;
+ if(hash==='#rational')document.getElementById('advancedMath').open=true;
+}
+window.addEventListener('hashchange',revealTools);revealTools();
+document.querySelectorAll('[data-open-import]').forEach(x=>x.addEventListener('click',()=>document.querySelector('#import details').open=true));
 /* The same north-up A/B data is used by the main canvas and these evidence maps. */
 const stemVisual=document.getElementById('stemVisual');
 let serial=0;
@@ -77,7 +100,7 @@ function showEvidence(key){
  if(key==='S'){
   const rain=document.getElementById('rain');rain.oninput=()=>{const r=Number(rain.value),v=(8-r)*12.5;document.getElementById('rainText').textContent=format(r,1)+' мм';document.getElementById('waterValue').textContent=format(v,1)+' л';document.getElementById('waterFormula').textContent='(8 − '+format(r,1)+') × 12,5 = '+format(v,1)+' л';document.getElementById('rainBar').style.width=(r/8*100)+'%';document.getElementById('irrigationBar').style.width=((8-r)/8*100)+'%'};
  }else if(key==='T'){
-  document.getElementById('techOpen').onclick=async()=>{await importFile(new File([JSON.stringify(demo)],'Mektep_Bagy_Demo.json',{type:'application/json'}));gotoView('plan')};
+  document.getElementById('techOpen').onclick=async()=>{document.querySelector('#import details').open=true;await importFile(new File([JSON.stringify(demo)],'Mektep_Bagy_Demo.json',{type:'application/json'}));gotoView('plan')};
  }else if(key==='M'){
   const slider=document.getElementById('mathWidth');
   const draw=()=>{const x=Number(slider.value),y=5-x,area=2*x*y;const basePlan={...B,objects:B.objects.map(o=>o.type==='bed'?{...o,x:o.id==='bed1'?1.05:7.75,y:8-.45-y,w:x,d:y}:o)};
@@ -85,7 +108,7 @@ function showEvidence(key){
    document.getElementById('mathX').textContent=format(x)+' м';document.getElementById('mathDims').textContent='y = '+format(y)+' м · жиек = 20 м';document.getElementById('mathArea').textContent=format(area)+' м²';
    const fx=t=>44+(t-1.8)/1.4*250,fy=t=>126-(t-11.3)/1.35*98;const pts=Array.from({length:61},(_,i)=>{const t=1.8+1.4*i/60;return fx(t)+','+fy(2*t*(5-t))}).join(' ');
    document.getElementById('mathGraph').innerHTML='<svg viewBox="0 0 320 155" role="img" aria-label="Гүлзар ауданының параболасы"><path d="M44 15V126H300" fill="none" stroke="#607a63"/><path d="M44 '+fy(12.5)+'H300 M44 '+fy(11.52)+'H300" stroke="#a5b7a5" stroke-dasharray="3 4"/><text x="4" y="'+(fy(12.5)+4)+'" font-size="11">12,5</text><text x="4" y="'+(fy(11.52)+4)+'" font-size="11">11,52</text><text x="5" y="12" font-size="11">S, м²</text><text x="44" y="143" font-size="11">1,8</text><text x="'+(fx(2.5)-8)+'" y="143" font-size="11">2,5</text><text x="279" y="143" font-size="11">3,2</text><text x="305" y="143" font-size="11">x</text><path d="M'+fx(2.5)+' '+fy(12.5)+'V126" stroke="#a45418" stroke-dasharray="3 3"/><polyline points="'+pts+'" stroke="#236951" fill="none" stroke-width="3"/><circle cx="'+fx(x)+'" cy="'+fy(area)+'" r="5.5" fill="#a45418" stroke="#fff" stroke-width="1.5"/></svg>';
-  };slider.oninput=draw;document.getElementById('mathBest').onclick=()=>{slider.value='2.5';draw()};draw();
+  };slider.oninput=draw;stemVisual.querySelector('a[href="#rational"]')?.addEventListener('click',()=>{document.getElementById('advancedMath').open=true;setOpt('min')});document.getElementById('mathBest').onclick=()=>{slider.value='2.5';draw()};draw();
  }
 }
 document.querySelectorAll('[data-stem]').forEach(btn=>btn.addEventListener('click',()=>showEvidence(btn.dataset.stem)));
