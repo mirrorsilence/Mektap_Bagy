@@ -6,48 +6,6 @@ document.querySelectorAll('[data-lesson-mode]').forEach(btn=>btn.addEventListene
  document.getElementById('flow3').hidden=mode!=='3';document.getElementById('flow2').hidden=mode!=='2';
 }));
 
-const sheetRegions={
- building:{title:'Мектеп ғимараты',box:[30,31,29.5,29.5],description:'Қалың қара контур — мектеп ғимараты. Ішкі және сыртқы ашық алаңдарды ғимараттан ажырат.',task:'Демалыс орнын таңдағанда ғимаратқа және кіреберіске неге назар аударамыз?'},
- sport:{title:'Спорт алаңы',box:[18.4,46.4,9.2,14.8],description:'Сол жақтағы тік төртбұрыштар — спорт алаңдарының контурлары. Бұл аймақтың өз міндеті бар.',task:'Демалыс бақшасын спорт аймағының жұмысын бұзбай қалай орналастыруға болады?'},
- north:{title:'Бағытты анықтау',box:[4.7,4.1,4.5,6.5],description:'Жоғарғы сол жақта бағдарлау белгісі бар. Сызбаны сол белгі бойынша оқып, күн бағытын өз бақылауыңмен салыстыр.',task:'Күн мен көлеңкені қай екі нүктеде және қай уақытта салыстырар едің?'},
- bounds:{title:'Аумақ шекарасы',box:[34,8.5,35,17],description:'Қызыл сызық пен учаске шекарасы шартты белгілерде бөлек көрсетілген. Оларды шатастырмай, қолданыстағы мектеп аумағының шектерін тап.',task:'Жаңа бақ жобасында қай шекараны сақтап, қай аймақты бос қалдыру керегін түсіндір.'},
- routes:{title:'Қозғалыс пен өту жолдары',box:[9,35,27,34],description:'Ғимарат пен спорт алаңы айналасындағы жолдарды қара. Қозғалыс бағытын анықтап, бақ кіреберісін өткізу жолымен үйлестір.',task:'Өтуге кедергі жасайтын бір нүктені белгіле. Бос енді қалай өлшейсің?'},
- legend:{title:'Шартты белгілер және масштаб',box:[77,68,21,29],description:'Оң жақ төменде сызық белгілері мен сызба штампы көрінеді. Жоспардың баспа масштабы 1:500: қағазда 1 см — жерде 5 м. Экрандағы пиксельден нақты өлшем шығарма.',task:'1:500 масштабпен 12 × 8 м оқу алаңы қағазда 2,4 × 1,6 см болады. Өз макетіңе ірі, қолайлы масштаб таңда.'}
-};
-let sheetKey='building',sheetScale=1;
-const sheetScroll=document.getElementById('sheetScroll'),sheetFrame=document.getElementById('sheetFrame'),sheetFocus=document.getElementById('sheetFocus');
-function setSheetZoom(scale,focusRegion=true){
- sheetScale=Math.min(3,Math.max(1,scale));sheetFrame.style.width=(sheetScale*100)+'%';
- document.getElementById('sheetZoom').textContent=Math.round(sheetScale*100)+'%';
- document.getElementById('sheetIn').disabled=sheetScale>=3;document.getElementById('sheetOut').disabled=sheetScale<=1;
- if(focusRegion){const [x,y,w,h]=sheetRegions[sheetKey].box;requestAnimationFrame(()=>sheetScroll.scrollTo({left:sheetFrame.clientWidth*(x+w/2)/100-sheetScroll.clientWidth/2,top:sheetFrame.clientHeight*(y+h/2)/100-sheetScroll.clientHeight/2,behavior:'auto'}));}
-}
-function selectSheet(key,zoom=false){
- sheetKey=key;const data=sheetRegions[key];document.querySelectorAll('[data-sheet]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.sheet===key)));
- const [x,y,w,h]=data.box;Object.assign(sheetFocus.style,{left:x+'%',top:y+'%',width:w+'%',height:h+'%'});
- document.getElementById('sheetInfo').innerHTML='<h3>'+data.title+'</h3><p class="sheetInfoText">'+data.description+'</p><p><b>Тапсырма:</b> '+data.task+'</p>';
- if(zoom)setSheetZoom(Math.max(2,sheetScale));else if(sheetScale>1)setSheetZoom(sheetScale);
-}
-document.querySelectorAll('[data-sheet]').forEach(btn=>btn.addEventListener('click',()=>selectSheet(btn.dataset.sheet,true)));
-document.getElementById('sheetIn').onclick=()=>setSheetZoom(sheetScale+.5);
-document.getElementById('sheetOut').onclick=()=>setSheetZoom(sheetScale-.5);
-document.getElementById('sheetReset').onclick=()=>{setSheetZoom(1,false);sheetScroll.scrollTo(0,0)};
-selectSheet('building');setSheetZoom(1,false);
-
-const mapNotes={
- all:['Жобалау сұрағы','Қай аумақты зерттеп, демалыс орнына ұсынуға болады? Мектеп пен спорт алаңына баратын жолды бөгемеу керек.'],
- building:['Мектеп ғимараты','Қою жасыл контур — ғимарат. Кіретін және шығатын жолдар бос қалуы тиіс.'],
- sport:['Спорт алаңы','Қоңыр түспен белгіленген спорт аймағын басқа мақсатқа пайдаланба.'],
- open:['Ашық алаңдар','Жасыл аймақтар — сызбадағы ашық кеңістіктердің шартты белгіленуі. Олардың бос екенін және нақты қолданылуын тексер.'],
- routes:['Өту жолдары','Сұр жолдар ғимарат пен спорт аймағына қозғалысты көрсетеді. Жолдың нақты бос енін өлше.'],
- bounds:['Шекаралар','Көк үзік контур — учаскенің шамамен алынған шекарасы. Қызыл сызық бөлек көрсетілген. Нақты шектерді түпнұсқадан тексер.']
-};
-document.querySelectorAll('[data-map-filter]').forEach(b=>b.addEventListener('click',()=>{
- const layer=b.dataset.mapFilter;
- document.querySelectorAll('[data-map-filter]').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));
- document.querySelectorAll('[data-map-layer]').forEach(x=>x.classList.toggle('dim',layer!=='all'&&x.dataset.mapLayer!==layer));
- const [title,copy]=mapNotes[layer];document.getElementById('mapExplain').innerHTML='<h3>'+title+'</h3><p>'+copy+'</p>';
-}));
 function revealTools(){
  const hash=location.hash;
  if(hash==='#import')document.querySelector('#import details').open=true;
